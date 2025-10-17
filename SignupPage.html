@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up | Power Up</title>
+  <link rel="stylesheet" href="SignupPage.css">
+</head>
+<body>
+  <div class="logo-text">
+    <span class="power">POWER</span><span class="up"> UP!</span>
+  </div>
+
+  <div class="signup-container">
+    <form class="signup-form" method="POST" action="signup.php">
+      <label for="username">USER NAME</label>
+      <input type="text" id="username" name="username" required placeholder=" Enter username"><br>
+
+      <label for="email">EMAIL</label>
+      <div class="Email-verification">
+        <input type="text" id="Email" name="email" required required placeholder=" Enter Email">
+        <button type="button" class="send-btn">Send Verification</button><br>
+      </div>
+
+      <label for="code">VERIFICATION CODE</label>
+      <input type="text" id="code" name="code" required required placeholder=" Enter code"><br>
+
+      <label for="password">PASSWORD</label>
+      <input type="password" id="password" name="password" required required placeholder=" Enter password"><br>
+
+      <button type="submit" class="signup-submit">Sign up</button>
+    </form>
+  </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const sendBtn = document.querySelector(".send-btn");
+  const emailInput = document.getElementById("Email");
+
+  sendBtn.addEventListener("click", function () {
+    const email = emailInput.value.trim();
+
+    if (!email) {
+      alert("Please enter your email first.");
+      return;
+    }
+
+    fetch("send-email-code.php", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: "email=" + encodeURIComponent(email)
+    })
+    .then(res => res.text())
+    .then(response => {
+      alert(response);
+    })
+    .catch(error => {
+      alert("Error sending verification email: " + error);
+    });
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+@font-face {
+  font-family: 'Alphacorsa';
+  src: url('AlphacorsaFont.ttf') format('truetype');
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: auto; /* Let content define height */
+    overflow-y: auto; /* Allow vertical scroll */
+}
+
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  position: relative;
+  color: white;
+  overflow: hidden;
+}
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(to bottom, rgba(126, 123, 123, 0.486), rgba(21, 21, 21, 0.6)),  
+    url('HomePageBackground.jpeg');  
+  background-size: cover;
+  background-position: center;
+  opacity: 1.5; 
+  z-index: -1; 
+}
+
+
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: black;
+  padding: 20px 50px;
+}
+
+.logo {
+  font-size: 36px;
+  font-weight: bold;
+  font-family: 'Alphacorsa'; 
+  background-color: #2e2e2e; /* 👈 Gray highlight */
+  padding: 10px 20px;
+}
+
+.logo .power {
+  color: white;
+}
+
+.logo .up {
+  color: #000000;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  border-left: 2px solid white;
+  padding-left: 20px;
+}
+
+.nav-links a:first-child {
+  border-left: none;
+}
+
+.logout a {
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Main content */
+.main-content {
+  position: relative;
+  height: calc(100vh - 90px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px;
+  box-sizing: border-box;
+}
+
+/* Quote */
+.quote p {
+  font-size: 22px;
+  font-style: italic;
+  font-weight: bold;
+  max-width: 600px;
+  line-height: 1.4;
+}
+
+/* Progress Card */
+.progress-card {
+  background-color: black;
+  border-radius: 10px;
+  padding: 50px;
+  width: 250px;
+  height: 310px;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+.progress-card:hover {
+  transform: scale(1.03);
+}
+
+.progress-card h2 {
+  margin-bottom: 30px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.progress-arc {
+  width: 150px;
+  height: 75px;
+  background: conic-gradient(#44d1e2 0% 80%, transparent 80% 100%);
+  border-bottom-left-radius: 75px;
+  border-bottom-right-radius: 75px;
+  margin: 0 auto;
+}
+/* para sa changing text */
+#changing-text {
+  transition: opacity 0.5s ease;
+}

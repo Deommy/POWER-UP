@@ -1,0 +1,124 @@
+@font-face {
+  font-family: 'Alphacorsa';
+  src: url('AlphacorsaFont.ttf') format('truetype');
+}
+
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #090909;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(to bottom, rgba(126, 123, 123, 0.486), rgba(21, 21, 21, 0.6)),  
+    url('LoginBackground.png');  
+  background-size: cover;
+  background-position: center;
+  opacity: 1.5; 
+  z-index: -1; 
+}
+
+
+.logo-text {
+  position: absolute;
+  top: 100px;
+  width: 100%;
+  text-align: center;
+  font-size: 50px;
+  font-weight: bold;
+  font-family: 'Alphacorsa'; 
+  z-index: 2;
+}
+
+.logo-text .power {
+  color: white;
+}
+
+.logo-text .up {
+  color: #000000;
+}
+
+
+.signup-container {
+  margin-top: 120px; /* was 75px — increased to push form down */
+  padding: 40px;
+  border-radius: 10px;
+  z-index: 1;
+  width: 350px; 
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; 
+  width: 100%;
+}
+
+.signup-form label {
+  color: white;
+  font-weight: bold;
+  margin-bottom: 5px;
+  margin-left: 5px;
+}
+
+.signup-form input {
+  width: 100%; 
+  padding: 8px;
+  margin-bottom: 20px;
+  border: none;
+  font-weight: bold;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.Email-verification {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.Email-verification input {
+  flex: 1;
+}
+
+.send-btn {
+  padding: 10px 5px;
+  font-size: 10px;
+  background-color: #000000;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s ease;
+  white-space: nowrap;
+}
+
+.signup-submit {
+  align-self: center;
+  width: 100%;
+  padding: 10px;
+  background-color: #000000;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}

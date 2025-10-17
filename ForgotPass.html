@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Forgot Password</title>
+  <link rel="stylesheet" href="LoginPageStyle.css" />
+</head>
+<body>
+  <div class="login-card">
+    <div class="logo-text">
+      <span class="power">POWER</span><span class="up"> UP!</span>
+    </div>
+    <form action="forgot_password.php" method="POST" class="login-form">
+      <h2 style="color:white; margin-bottom: 20px; font-weight: 600;">Reset Your Password</h2>
+      <p style="color:#ccc; font-size: 14px; margin-bottom: 18px; text-align:center;">
+        Enter your registered email, the verification code we send, and your new password.
+      </p>
+
+      <!-- Email -->
+      <label for="email">EMAIL</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required />
+
+      <!-- Verification Code -->
+      <label for="code">VERIFICATION CODE</label>
+      <input type="text" id="code" name="code" placeholder="Enter verification code" required />
+
+      <!-- New Password -->
+      <label for="new_password">NEW PASSWORD</label>
+      <input type="password" id="new_password" name="new_password" placeholder="Enter new password" required />
+
+      <div class="button-group" style="flex-direction: column; gap: 12px;">
+        <button type="submit" class="login-btn">Reset Password</button>
+        <a href="LoginPage.html" class="signup-btn">Back to Login</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

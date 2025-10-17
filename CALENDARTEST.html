@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workout Calendar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .day {
+      background: #222;
+      padding: 15px;
+      border-radius: 10px;
+      min-height: 120px;
+      position: relative;
+    }
+    .day h3 {
+      margin-top: 0;
+      font-size: 14px;
+    }
+    .day input {
+      width: 90%;
+      padding: 5px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: none;
+    }
+    .buttons {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .btn {
+      flex: 1;
+      margin: 2px;
+      padding: 6px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .done { background: #28a745; color: white; }
+    .missed { background: #dc3545; color: white; }
+    .clear { background: #6c757d; color: white; }
+    .status {
+      margin-top: 5px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Workout Calendar</h1>
+  <div class="calendar" id="calendar"></div>
+
+  <script>
+    const calendar = document.getElementById("calendar");
+    const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    let schedule = JSON.parse(localStorage.getItem("workoutSchedule")) || {};
+
+    days.forEach((day, index) => {
+      const div = document.createElement("div");
+      div.classList.add("day");
+      div.innerHTML = `
+        <h3>${day}</h3>
+        <input type="text" id="workout-${index}" placeholder="Enter workout" value="${schedule[day]?.workout || ''}">
+        <div class="buttons">
+          <button class="btn done" onclick="markStatus('${day}','Done')">Done</button>
+          <button class="btn missed" onclick="markStatus('${day}','Missed')">Missed</button>
+          <button class="btn clear" onclick="markStatus('${day}','')">Clear</button>
+        </div>
+        <div class="status" id="status-${day}">${schedule[day]?.status || ''}</div>
+      `;
+      calendar.appendChild(div);
+
+      document.getElementById(`workout-${index}`).addEventListener("input", (e) => {
+        saveWorkout(day, e.target.value);
+      });
+    });
+
+    function saveWorkout(day, workout) {
+      if (!schedule[day]) schedule[day] = {};
+      schedule[day].workout = workout;
+      localStorage.setItem("workoutSchedule", JSON.stringify(schedule));
+    }
+
+    function markStatus(day, status) {
+      if (!schedule[day]) schedule[day] = {};
+      schedule[day].status = status;
+      document.getElementById(`status-${day}`).innerText = status;
+      localStorage.setItem("workoutSchedule", JSON.stringify(schedule));
+    }
+  </script>
+</body>
+</html>
